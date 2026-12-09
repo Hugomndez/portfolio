@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.8](https://github.com/Hugomndez/portfolio/compare/portfolio-v0.0.7...portfolio-v0.0.8) (2026-12-09)
+
+
+### Bug Fixes
+
+* reset Turnstile reference on success and error handling ([717e461](https://github.com/Hugomndez/portfolio/commit/717e46119c364890cb8e831acc538d8a8ca2f9e2))
+
 ## [0.0.7](https://github.com/Hugomndez/portfolio/compare/portfolio-v0.0.6...portfolio-v0.0.7) (2026-12-09)
 
 
