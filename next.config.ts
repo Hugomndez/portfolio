@@ -29,6 +29,7 @@ const nextConfig: NextConfig = {
   experimental: {
     inlineCss: true,
     mcpServer: true,
+    requestInsights: true,
     turbopackRustReactCompiler: true,
     turbopackGc: true,
     turbopackLazyDynamicImports: true,
