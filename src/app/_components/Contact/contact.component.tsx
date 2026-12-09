@@ -62,6 +62,7 @@ const Contact = () => {
     setValue('token', token, {
       shouldValidate: true,
     });
+    ref.current?.reset();
   }
 
   function onTurnstileExpire() {
@@ -73,6 +74,7 @@ const Contact = () => {
       type: 'token',
       message: 'Captcha verification failed. Please try again.',
     });
+    ref.current?.reset();
   }
 
   return (
