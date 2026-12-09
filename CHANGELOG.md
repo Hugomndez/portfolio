@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.7](https://github.com/Hugomndez/portfolio/compare/portfolio-v0.0.6...portfolio-v0.0.7) (2026-12-09)
+
+
+### Features
+
+* update AGENTS.md with functional programming principles and Next.js context ([b1d26e0](https://github.com/Hugomndez/portfolio/commit/b1d26e0a25de6c98cc9d04f2e78d13008ff6db91))
+
 ## [0.0.6](https://github.com/Hugomndez/portfolio/compare/portfolio-v0.0.5...portfolio-v0.0.6) (2026-11-22)
 
 
