@@ -5,8 +5,7 @@
 - Use CSS Modules colocated with the component (`name.module.css`); global styles live only in `src/app/_styles/globals.css`
 - Prefer modern JavaScript features like const/let, arrow functions, and template literals
 - Prefer using TypeScript for type safety and better code maintainability, don't use 'any' type
-- Prefer Functional Programming principles where applicable
-- Prefer S.O.L.I.D. principles for Functional Programming
+- Prefer functional components, pure functions, composition, and immutability over class-based patterns
 - Prefer functional components and React hooks for state management in React projects
 - Use the `@/*` path aliases from tsconfig (`@/components`, `@/config`, `@/services`, `@/utils`, ...) instead of deep relative imports
 
@@ -25,12 +24,113 @@
 - Add error handling for user inputs and API calls
 - Formatting and lint fixes are automated — run `pnpm fmt` and `pnpm lint:fix` instead of hand-formatting
 
-## Next.js Context
+## Component Types: Discriminated Unions & Type Narrowing
 
-When starting work on this Next.js project, establish context FIRST using the `next-devtools` MCP server tools:
+Use discriminated union types for components with multiple distinct modes or input shapes. This ensures full type safety through type narrowing and eliminates runtime prop validation.
 
-- Call `nextjs_docs` to locate the version-accurate Next.js documentation (also vendored in `.next-docs/`, indexed above) and read the relevant guides before making changes
-- Call `nextjs_index` to discover the running dev server and its runtime MCP tools (`nextjs_call` to query routes, errors, build status)
+### Pattern Structure
+
+**1. Define discriminated union types with a boolean or string discriminator:**
+```typescript
+type ButtonPrimaryProps = {
+  variant: 'primary';
+  size?: 'small' | 'medium';
+};
+
+type ButtonSecondaryProps = {
+  variant: 'secondary';
+  size?: 'small' | 'medium';
+};
+
+type ButtonProps = ButtonPrimaryProps | ButtonSecondaryProps;
+```
+
+**2. Use type narrowing with the discriminator:**
+```typescript
+const Button = (props: ButtonProps) => {
+  if (props.variant === 'secondary') {
+    return <button>{props.children}</button>;
+  }
+  return <button>{props.children}</button>;
+};
+```
+
+### Wrapper Components with Generics
+
+Preserve type safety from wrapped libraries by using generics:
+
+```typescript
+type InternalProps<T extends string> = {
+  pathname: T;
+  isInternal: true;
+};
+
+type ExternalProps = {
+  href: string;
+  isInternal: false;
+};
+
+type WrapperProps<T extends string> = InternalProps<T> | ExternalProps;
+
+const Wrapper = <T extends string>(props: WrapperProps<T>) => {
+  if (props.isInternal === false) {
+    return <a href={props.href}>{props.title}</a>;
+  }
+  return <CustomElement pathname={props.pathname}>{props.title}</CustomElement>;
+};
+```
+
+## Styling: Data Attributes with CSS Modules
+
+Style component variants using `data-*` attributes instead of building dynamic className strings. Pair with CSS Modules using attribute selectors.
+
+### Pattern
+
+**1. Use semantic data attributes in components:**
+```typescript
+const Button = (props: ButtonProps) => {
+  if (props.variant === 'secondary') {
+    return (
+      <button className={styles.button} data-variant="secondary">
+        {props.children}
+      </button>
+    );
+  }
+  return (
+    <button className={styles.button} data-variant="primary">
+      {props.children}
+    </button>
+  );
+};
+```
+
+**2. Style using CSS attribute selectors:**
+```css
+/* button.module.css */
+.button {
+  padding: 1rem;
+  border: none;
+  font-weight: 600;
+}
+
+.button[data-variant="primary"] {
+  background: var(--color-primary);
+  color: white;
+}
+
+.button[data-variant="secondary"] {
+  background: transparent;
+  border: 1px solid var(--color-text);
+}
+```
+
+### Benefits
+
+- No className string concatenation; eliminates `className={`${styles.base} ${styles[variant]}`}` patterns
+- Semantic HTML; data attributes clearly describe state and meaning
+- Better debugging; DevTools shows readable `data-variant="primary"`
+- CSS maintainability; clear selectors group related styles
+- Full type safety; pairs with TypeScript discriminated unions
 
 ## Linting and formatting
 
@@ -43,6 +143,13 @@ When starting work on this Next.js project, establish context FIRST using the `n
 - Automated with release-please (see `.github/workflows/release-please.yml`): a `chore(main): release …` PR tracks changes on `main`; merging it tags `vX.Y.Z`, creates the GitHub Release, and updates `CHANGELOG.md` + `package.json`.
 - Squash-merge PRs with a conventional-commit title — it becomes the commit on `main` that release-please parses. `feat:`/`fix:`/`perf:` (and `security:`) appear in the changelog and bump the version; `chore:`/`ci:`/`build:`/`docs:`/`style:`/`refactor:`/`test:` don't.
 - Follow-ups after the first release and for 1.0.0: see comments at the top of `.github/workflows/release-please.yml`.
+
+## Next.js Context
+
+When starting work on this Next.js project, establish context FIRST using the `next-devtools` MCP server tools:
+
+- Call `nextjs_docs` to locate the version-accurate Next.js documentation (also vendored in `.next-docs/`, indexed above) and read the relevant guides before making changes
+- Call `nextjs_index` to discover the running dev server and its runtime MCP tools (`nextjs_call` to query routes, errors, build status)
 
 <!-- BEGIN:nextjs-agent-rules -->
 
