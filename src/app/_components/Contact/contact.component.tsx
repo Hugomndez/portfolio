@@ -55,8 +55,6 @@ const Contact = () => {
       if (error instanceof Error) {
         setError('root', { type: 'api', message: error.message });
       }
-    } finally {
-      ref.current?.reset();
     }
   }
 
