@@ -27,6 +27,7 @@ const nextConfig: NextConfig = {
     },
   },
   experimental: {
+    agentUpgrade: 'latest',
     inlineCss: true,
     mcpServer: true,
     requestInsights: true,
