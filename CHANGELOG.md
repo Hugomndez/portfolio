@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.0.10](https://github.com/Hugomndez/portfolio/compare/portfolio-v0.0.9...portfolio-v0.0.10) (2026-12-16)
+
+
+### Features
+
+* add agentUpgrade option to experimental settings in next.config.ts ([753fdd0](https://github.com/Hugomndez/portfolio/commit/753fdd0e22b625da15607d3cc447e3a45b4a54b4))
+
+
+### Bug Fixes
+
+* update editor.wordWrapColumn setting to improve readability ([7b734b4](https://github.com/Hugomndez/portfolio/commit/7b734b48aa83d3e9f57a212106330a803fde838d))
+* update TypeScript target version to esnext ([9aa2aa3](https://github.com/Hugomndez/portfolio/commit/9aa2aa36d82ea7aa66c93d0ecc1cd240824809d4))
+
 ## [0.0.9](https://github.com/Hugomndez/portfolio/compare/portfolio-v0.0.8...portfolio-v0.0.9) (2026-12-16)
 
 
