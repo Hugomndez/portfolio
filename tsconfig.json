@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "es2025",
+    "target": "esnext",
     "lib": ["dom", "esnext"],
     "strict": true,
     "allowJs": false,
