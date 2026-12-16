@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.9](https://github.com/Hugomndez/portfolio/compare/portfolio-v0.0.8...portfolio-v0.0.9) (2026-12-16)
+
+
+### Features
+
+* update RootLayout type definition to use LayoutProps ([441b5e3](https://github.com/Hugomndez/portfolio/commit/441b5e3ff53013a4634f9a9969af405d9942c487))
+
 ## [0.0.8](https://github.com/Hugomndez/portfolio/compare/portfolio-v0.0.7...portfolio-v0.0.8) (2026-12-09)
 
 
