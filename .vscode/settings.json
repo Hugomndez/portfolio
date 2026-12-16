@@ -3,7 +3,7 @@
   // ✍️  EDITOR — core editing behavior
   // ═══════════════════════════════════════════
   "editor.wordWrap": "wordWrapColumn",
-  "editor.wordWrapColumn": 100,
+  "editor.wordWrapColumn": 125,
 
   // ═══════════════════════════════════════════
   // 🧑‍💻 LANGUAGES — TypeScript
